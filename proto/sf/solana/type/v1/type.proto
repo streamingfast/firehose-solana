@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package sf.solana.type.v1;
 
+import "firehose/options.proto";
 import "google/protobuf/timestamp.proto";
 
 option go_package = "github.com/streamingfast/firehose-solana/pb/sf/solana/type/v1;pbsol";
@@ -9,10 +10,12 @@ option go_package = "github.com/streamingfast/firehose-solana/pb/sf/solana/type/
 // This Block is backwards compatible with solana.storage.ConfirmedBlock.ConfirmedBlock from
 // the Solana Labs repositories.
 message Block {
+  option (firehose.block) = true;
+
   string previous_blockhash = 1;
   string blockhash = 2;
   uint64 parent_slot = 3;
-  repeated ConfirmedTransaction transactions = 4;
+  repeated ConfirmedTransaction transactions = 4 [(firehose.transactions) = true];
   repeated Reward rewards = 5;
   UnixTimestamp block_time = 6;
   BlockHeight block_height = 7;
@@ -44,7 +47,7 @@ message Message {
   bytes recent_blockhash = 3;
   // Top-level instructions
   // T instructions (?)
-  repeated CompiledInstruction instructions = 4;
+  repeated CompiledInstruction instructions = 4 [(firehose.element) = "instruction"];
   // True for any message that carries a version prefix, which is every message
   // except a legacy one. Read `version` to tell the versions apart.
   bool versioned = 5;
@@ -90,7 +93,7 @@ message MessageAddressTableLookup {
 
 message TransactionStatusMeta {
   TransactionError err = 1;
-  uint64 fee = 2;
+  uint64 fee = 2 [(firehose.quantity) = "fee"];
   repeated uint64 pre_balances = 3;
   repeated uint64 post_balances = 4;
   // InnerInstructions are instructions made to external programs as part of the transaction.
@@ -98,7 +101,7 @@ message TransactionStatusMeta {
   // Count == len(I)
   repeated InnerInstructions inner_instructions = 5;
   //    bool inner_instructions_none = 10;
-  repeated string log_messages = 6;
+  repeated string log_messages = 6 [(firehose.element) = "log"];
   //    bool log_messages_none = 11;
   repeated TokenBalance pre_token_balances = 7;
   repeated TokenBalance post_token_balances = 8;
@@ -111,7 +114,7 @@ message TransactionStatusMeta {
   // Sum of compute units consumed by all instructions.
   // Available since Solana v1.10.35 / v1.11.6.
   // Set to `None` for txs executed on earlier versions.
-  optional uint64 compute_units_consumed = 16;
+  optional uint64 compute_units_consumed = 16 [(firehose.quantity) = "compute_unit"];
   optional uint64 cost_units = 17;
 }
 
@@ -121,7 +124,7 @@ message TransactionError {
 
 message InnerInstructions {
   uint32 index = 1;
-  repeated InnerInstruction instructions = 2;
+  repeated InnerInstruction instructions = 2 [(firehose.element) = "inner_instruction"];
 }
 
 message InnerInstruction {
