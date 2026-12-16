@@ -21,6 +21,7 @@ require (
 	github.com/streamingfast/dstore v0.2.4-0.20261009150522-6c74c85f2222
 	github.com/streamingfast/firehose-core v1.20.2-0.20261009152627-5f8a2a1e995d
 	github.com/streamingfast/logging v1.2.3-0.20260810132752-360563ac68a9
+	github.com/streamingfast/pbgo v0.0.6-0.20261214205942-c84a39aabfa5
 	github.com/stretchr/testify v1.12.1
 	github.com/test-go/testify v1.1.4
 	go.uber.org/zap v1.28.0
@@ -184,7 +185,6 @@ require (
 	github.com/streamingfast/dtracing v0.0.0-20260303163312-862cb0fb60c9 // indirect
 	github.com/streamingfast/firehose-networks v0.3.1 // indirect
 	github.com/streamingfast/opaque v0.0.0-20210811180740-0c01d37ea308 // indirect
-	github.com/streamingfast/pbgo v0.0.6-0.20260206150405-2b95acf70437 // indirect
 	github.com/streamingfast/sf-tracing v0.0.0-20251218140752-bafd5572499f // indirect
 	github.com/streamingfast/shutter v1.5.0 // indirect
 	github.com/streamingfast/substreams v1.24.1-0.20261008183729-95587ffa7532 // indirect
