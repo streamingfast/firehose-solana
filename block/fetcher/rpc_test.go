@@ -346,3 +346,17 @@ func Test_toPBReward(t *testing.T) {
 	reversed := []rpc.BlockReward{in[2], in[1], in[0]}
 	require.Equal(t, out, toPBReward(reversed), "the order doesn't depend on the input order")
 }
+
+func Test_toPbTokenBalances_without_program_id(t *testing.T) {
+	// Token balances recorded before the RPC response carried `owner` and
+	// `programId` decode with both pointers nil.
+	mint := solana.MustPublicKeyFromBase58("EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v")
+
+	out := toPbTokenBalances([]rpc.TokenBalance{{AccountIndex: 3, Mint: mint}})
+
+	require.Len(t, out, 1)
+	require.Equal(t, uint32(3), out[0].AccountIndex)
+	require.Equal(t, mint.String(), out[0].Mint)
+	require.Empty(t, out[0].Owner)
+	require.Empty(t, out[0].ProgramId)
+}

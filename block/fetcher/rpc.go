@@ -386,8 +386,7 @@ func toPbTokenBalances(balances []rpc.TokenBalance) []*pbsol.TokenBalance {
 		}
 
 		var programId string
-
-		if balance.ProgramId.String() != "11111111111111111111111111111111" {
+		if balance.ProgramId != nil && balance.ProgramId.String() != "11111111111111111111111111111111" {
 			programId = balance.ProgramId.String()
 		}
 
